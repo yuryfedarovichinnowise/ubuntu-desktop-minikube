@@ -1,0 +1,47 @@
+#--- Namespace  app1 ---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: app1
+---
+# --- Namespace app2 ---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: app2
+---
+# --- Pod в app1 ---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pod-app1
+  namespace: app1
+  labels:
+    app: app1
+    tier: frontend
+  annotations:
+    description: "Основной под для первого приложения"
+    owner: "team-alpha@example.com"
+spec:
+  containers:
+  - name: nginx
+    image: nginx:alpine
+---
+# --- Pod в app2 ---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pod-app2
+  namespace: app2
+  labels:
+    app: app2
+    tier: backend
+  annotations:
+    description: "Сервисный под для второго приложения"
+    release-notes: "v1.0.2-stable"
+spec:
+  containers:
+  - name: busybox
+    image: busybox
+    command: ["sleep", "3600"]
+
